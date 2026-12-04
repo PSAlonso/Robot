@@ -9,10 +9,17 @@ public record Zona(int ancho, int alto) {
     public static final int ALTO_MINIMO = 10;
     public static final int ALTO_MAXIMO = 100;
 
+    //Constructor canónico
     public Zona {
         validarAncho(ancho);
         validarAlto(alto);
-    }
+    } //este es igual a esto:
+//    public Zona(int ancho, int alto) {
+//        validarAncho(ancho);
+//        validarAlto(alto);
+//        this.ancho = ancho;
+//        this.alto = alto;
+//    }
 
     public Zona() {
         this(ANCHO_MINIMO, ALTO_MINIMO);
