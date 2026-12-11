@@ -4,6 +4,8 @@ import org.iesalandalus.programacion.robot.modelo.ControladorRobot;
 import org.iesalandalus.programacion.robot.modelo.Coordenada;
 import org.iesalandalus.programacion.robot.modelo.Orientacion;
 import org.iesalandalus.programacion.robot.modelo.Zona;
+import org.iesalandalus.programacion.utilidades.Entrada;
+
 import java.util.Scanner;
 
 public class Consola {
@@ -27,7 +29,7 @@ public class Consola {
         do {
             mostrarMenuPrincipal();
             System.out.print("Elige una opción (0-5): ");
-            opcion = scanner.nextInt();
+            opcion = Entrada.entero();
         } while (opcion < 0 || opcion > 5);
         return opcion;
     }
