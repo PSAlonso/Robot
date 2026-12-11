@@ -39,9 +39,9 @@ public class Consola {
         do {
             try {
                 System.out.print("Introduce el ancho de la zona: ");
-                int ancho = scanner.nextInt();
+                int ancho = Entrada.entero();
                 System.out.print("Introduce el alto de la zona: ");
-                int alto = scanner.nextInt();
+                int alto = Entrada.entero();
                 zona = new Zona(ancho, alto);
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
@@ -64,22 +64,22 @@ public class Consola {
         do {
             mostrarMenuOrientacion();
             System.out.print("Elige una orientación (1-" + orientaciones.length + "): ");
-            opcion = scanner.nextInt();
+            opcion = Entrada.entero();
         } while (opcion < 1 || opcion > orientaciones.length);
         return orientaciones[opcion - 1];
     }
 
     public static Coordenada elegirCoordenada() {
         System.out.print("Introduce la componente X: ");
-        int x = scanner.nextInt();
+        int x = Entrada.entero();
         System.out.print("Introduce la componente Y: ");
-        int y = scanner.nextInt();
+        int y = Entrada.entero();
         return new Coordenada(x, y);
     }
 
     public static char elegirComando() {
         System.out.print("Elige el comando a ejecutar (A: Avanzar, D: Derecha, I: Izquierda): ");
-        return scanner.next().charAt(0);
+        return Entrada.caracter();
     }
 
     public static void mostrarRobot(ControladorRobot controladorRobot) {
